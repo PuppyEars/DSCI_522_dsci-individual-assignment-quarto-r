@@ -1,69 +1,74 @@
 ---
 title: "Historical Horse Population in Canada"
 author: "Tiffany Timbers, Jordan Bourak, Sky (Kehan) Sheng"
-format: html
 editor: source
+format:
+  html:
+    toc: true
+    toc-depth: 3
+  typst:
+    toc: true
+    toc-depth: 3
+bibliography: references.bib
+execute:
+  echo: false
 ---
 
 ```{r}
 library(tidyverse)
 ```
 
-Aim
+# Aim
 
-This project explores the historical population of horses in Canada 
-between 1906 and 1972 for each province.
+This analysis examines how horse populations changed across Canadian provinces
+from 1906 to 1972.
 
-Data
+# Data
 
-Horse population data were sourced from the 
-[Government of Canada's Open Data website](http://open.canada.ca/en/open-data) 
-(Government of Canada, 2017a and Government of Canada, 2017b).
+The horse population records come from the
+[Government of Canada's Open Data portal](https://open.canada.ca/en/open-data)
+[@horses1; @horses2].
 
-Methods
+# Methods
 
-The R programming language (R Core Team, 2019) 
-and the following R packages were used to perform the analysis: 
-knitr (Xie 2014), tidyverse (Wickham 2017), and Quarto (Allaire et al 2022). 
-*Note: this report is adapted from Timbers (2020).*
+We used R [@R] and tidyverse [@tidyverse] for the analysis, knitr [@knitr]
+for the table, and Quarto [@Allaire_Quarto_2022] to produce the report.
 
-Results
+*This report was adapted from the analysis by @ttimbers-horses.*
 
-![](../results/horse_pops_plot.png)
+# Results
 
-Figure 1: Horse populations for all provinces in Canada from 1906 - 1972.
+![Historical horse populations by Canadian province, 1906–1972.](../results/horse_pops_plot.png){#fig-horse-pop}
 
-We can see from Figure 1 that Ontario, Saskatchewan and Alberta 
-have had the highest horse populations in Canada. 
-All provinces have had a decline in horse populations since 1940. 
-This is likely due to the rebound of the Canadian automotive industry 
-after the Great Depression and the Second World War. 
-An interesting follow-up visualisation would be car sales per year 
-for each Province over the time period visualised above 
-to further support this hypothesis.
+As shown in @fig-horse-pop, Ontario, Saskatchewan, and Alberta had the highest
+horse populations. Horse populations declined across the provinces after 1940.
+One possible explanation is the recovery of the Canadian automotive industry
+after the Great Depression and the Second World War. Comparing annual car sales
+by province over the same period could help assess that explanation.
 
-Suppose we were interested in looking in more closely at the province 
-with the highest spread (in terms of standard deviation) of horse populations. 
-We present the standard deviations in Table 1.
-
-Table 1. Standard deviation of historical (1906-1972) horse populations for each Canadian province.
+To compare how much horse populations varied over time, we calculated a sample
+standard deviation for each province. The results appear in @tbl-horse-sd.
 
 ```{r}
+#| label: tbl-horse-sd
+#| tbl-cap: "Sample standard deviation of horse populations by Canadian province, 1906–1972."
+
 horses_sd_table <- read_csv("../results/horses_sd.csv")
 largest_sd <- horses_sd_table$Province[1]
 knitr::kable(horses_sd_table)
 ```
 
-Note that we define standard deviation (of a sample) as
+The sample standard deviation is
 
-$$s = \sqrt{\frac{\sum_{i=1}^N (x_i - \overline{x})^2}{N-1} }$$
+$$
+s = \sqrt{\frac{\sum_{i=1}^N (x_i - \overline{x})^2}{N-1}}
+$$
 
-Additionally, note that in Table 1 we consider the sample standard deviation of the number of horses during the same time span as Figure 1.
+The estimates in @tbl-horse-sd cover the same years as @fig-horse-pop.
 
-![](../results/horse_pop_plot_largest_sd.png)
+![Horse population over time in the province with the greatest variation.](../results/horse_pop_plot_largest_sd.png){#fig-horse-pop-largest-sd width=65%}
 
-Figure 2: Horse populations for the province with the largest standard deviation
+@fig-horse-pop-largest-sd shows the trend for `{r} largest_sd`, the province
+with the largest sample standard deviation.
 
-In Figure 2 we zoom in and look at the province of ???, which had the largest spread of values in terms of standard deviation.
-
-References
+# References
